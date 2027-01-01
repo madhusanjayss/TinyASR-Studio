@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
+<title>TinyASR Studio</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="main.css?v=11">
+<script defer src="visuals.js"></script>
+<script defer src="studio.js?v=11"></script>
+</head>
+<body>
+<header><div class="row bar">
+  <div class="brand"><div class="logo"><i></i><i></i><i></i><i></i><i></i></div>TinyASR<span>Studio</span></div>
+  <nav aria-label="Workspace" role="tablist">
+    <button id="transcribe" role="tab" aria-selected="true" aria-controls="write" data-icon="type">Transcribe</button>
+    <button id="inside" role="tab" aria-selected="false" aria-controls="lab" data-icon="cube">Inside TinyASR</button>
+  </nav>
+  <div class="topRight"><span class="onDevice"><i></i>On device</span><button data-icon="help" class="icon" id="help" title="How to use TinyASR" aria-label="How to use TinyASR"></button></div>
+</div></header>
+<main class="row">
+  <div class="tools">
+    <h1 id="heading">Live transcription</h1>
+    <div class="controls">
+      <label class="select" data-icon="globe"><select id="language" aria-label="Speech language">
+        <option value="en">English</option><option value="hi">Hindi</option><option value="kn">Kannada</option><option value="ml">Malayalam</option>
+        <option value="mr">Marathi</option><option value="ru">Russian</option><option value="ta">Tamil</option>
+        <option value="te">Telugu</option><option value="uk">Ukrainian</option><option value="ur">Urdu</option>
+      </select></label>
+      <button id="sample" class="border" data-icon="play" title="Play an English voice sample through the real recognizer" disabled>Play sample</button>
+      <button id="mic" class="primary" data-icon="mic" disabled>Start microphone</button>
+    </div>
+  </div>
+  <div class="modeBar">
+    <div class="switch sources" role="group" aria-label="Audio source">
+      <button type="button" id="microphoneMode" data-icon="mic" aria-pressed="true">Microphone</button>
+      <button type="button" id="systemMode" data-icon="speaker" aria-pressed="false">System audio</button>
+    </div>
+    <div class="overlayControls">
+      <button id="floating" role="switch" aria-checked="false" title="Show one sentence at a time in the top right of your desktop">
+        <span class="switchTrack" aria-hidden="true"></span>Floating captions
+      </button>
+      <button class="icon" id="settings" data-icon="settings" title="Caption settings" aria-label="Caption settings"></button>
+    </div>
+  </div>
+  <div id="alert" role="alert" hidden><span></span><button class="icon" data-icon="close" id="dismiss" aria-label="Dismiss alert"></button></div>
+  <section id="write" role="tabpanel" aria-labelledby="transcribe">
+    <div class="hero dark">
+      <canvas id="wave" aria-label="Input waveform"></canvas>
+      <div class="heroTop"><div class="signal"><span class="dot"></span><span class="status" role="status">Loading model…</span></div><time>00:00.0</time></div>
+      <div class="heroBottom">
+        <span data-icon="audio" id="inputName">Default microphone</span>
+        <span class="format">16 kHz <b>·</b> Mono</span>
+      </div>
+    </div>
+    <article class="card textCard">
+      <div class="cardHead">
+        <h2 data-icon="doc">Transcript</h2><span id="count">0 words</span>
+        <div class="actions">
+          <button id="return" hidden>Back to transcript</button>
+          <button id="copy" data-icon="copy" disabled>Copy</button>
+          <button id="save" data-icon="save" disabled>Save TXT</button>
+          <span class="divider"></span>
+          <button id="clear" class="icon" data-icon="trash" aria-label="Clear session" title="Clear session" disabled></button>
+        </div>
+      </div>
+      <div id="blank"><div class="art" data-icon="chat"></div><strong id="emptyTitle">Your words will appear here</strong><span id="emptyText">Start the microphone or try the voice sample.</span></div>
+      <div id="text" dir="auto" tabindex="0" hidden><span id="final"></span><span id="partial"></span></div>
+    </article>
+    <footer><span data-icon="shield">Speech is processed locally on this PC.</span><button id="explore">See how it works <span data-icon="arrow"></span></button></footer>
+  </section>
+  <section id="lab" role="tabpanel" aria-labelledby="inside" hidden>
+    <div class="strip card">
+      <div class="signal"><span class="dot"></span><span class="status">Loading model…</span></div>
+      <time>00:00.0</time>
+      <canvas id="mini" aria-label="Input waveform"></canvas>
+      <div class="voice"><span>Speech probability</span><div class="track"><i id="vad"></i></div><b id="prob">—</b></div>
+    </div>
+    <div class="labMenu">
+      <div class="switch" role="group" aria-label="Data shown in both charts">
+        <button id="mel" aria-pressed="true">Sound frequencies</button>
+        <button id="enc" aria-pressed="false">Encoder activity</button>
+      </div>
+      <span class="plotState" id="plotState">English sample preview</span>
+      <button class="icon" id="freeze" title="Freeze charts" aria-label="Freeze charts" data-icon="pause" disabled></button>
+    </div>
+    <div class="charts">
+      <div class="plot dark">
+        <div class="plotTitle"><em>2D</em><h2 id="flatName">Mel spectrogram</h2><span class="legend">Low<i></i>High</span></div>
+        <div class="stage"><canvas id="flat" aria-label="Rolling 2D frequency or encoder heat map"></canvas><div id="hover" hidden></div></div>
+        <p id="flatNote">TinyASR measures 80 frequency bands every 10 ms. Brighter colors mean more energy.</p>
+      </div>
+      <div class="plot dark">
+        <div class="plotTitle"><em>3D</em><h2 id="spaceName">Sound energy</h2><span id="drag" data-icon="rotate">Drag to rotate</span><button class="icon" id="reset" title="Reset 3D view" aria-label="Reset 3D view" data-icon="reset"></button></div>
+        <div class="stage"><canvas id="space" tabindex="0" aria-label="3D surface. Drag or use the arrow keys to rotate."></canvas></div>
+        <p id="spaceNote">The same bands rise into peaks. Height shows energy and depth shows time.</p>
+      </div>
+    </div>
+    <article class="card decoder">
+      <div class="decodeRow"><h2 data-icon="layers">Decoder</h2><span id="steps" title="Times the model reconsidered recent words in context">0 context checks</span><span id="partsLabel">First-pass pieces</span><div id="pieces"></div></div>
+      <div class="decText" dir="auto" id="liveText">Speak or play the sample to see how the decoder builds words.</div>
+    </article>
+    <footer><span data-icon="info">The decoder predicts pieces of words. TinyASR checks recent speech again to refine the text.</span></footer>
+  </section>
+</main>
+<dialog id="preferences" aria-labelledby="prefTitle">
+  <div class="dialogHead"><h2 id="prefTitle" data-icon="cc">Caption settings</h2><button class="icon" id="closePrefs" data-icon="close" aria-label="Close settings"></button></div>
+  <p>Blue text floats in the top right of your screen. You can click through it and keep working in other apps.</p>
+  <div class="previewCard"><div id="wordPreview">Your words float here.</div></div>
+  <div class="prefGrid">
+    <label>Font<select id="font">
+      <option>Segoe UI Black</option><option>Segoe UI</option><option>Arial</option><option>Calibri</option><option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Georgia</option><option>Comic Sans MS</option>
+    </select></label>
+    <label>Text size<select id="fontSize"><option value="22">Small · 22</option><option value="27">Medium · 27</option><option value="32" selected>Large · 32</option><option value="38">Extra large · 38</option><option value="44">Largest · 44</option></select></label>
+    <label>Animation<select id="motion"><option>Float</option><option>Pop</option><option>Slide</option><option>Fade</option><option>None</option></select></label>
+    <label>Hide after silence<select id="dwell"><option value="2">2 seconds</option><option value="4" selected>4 seconds</option><option value="6">6 seconds</option><option value="8">8 seconds</option></select></label>
+  </div>
+  <div class="dialogActions"><button class="border" id="tryStyle" data-icon="monitor">Preview on desktop</button><button id="done" class="primary">Done</button></div>
+</dialog>
+<dialog id="guide"><div class="dialogHead"><h2>Using TinyASR Studio</h2><button id="closeGuide" data-icon="close" class="icon" aria-label="Close"></button></div>
+  <h3>1 &nbsp; Choose your audio source</h3>
+  <p>Select the spoken language. Use <b>Microphone</b> for your own voice or <b>System audio</b> for speech from the default Windows speakers or headphones. Some protected or exclusive playback may be unavailable. Stop capture to switch sources.</p>
+  <p>Turn on <b>Floating captions</b> to see the current sentence over other apps. Use the settings icon to change the font, size and motion. You can minimize Studio while it listens. Try <b>Play sample</b> for an English demo without microphone access.</p>
+  <h3>2 &nbsp; Follow the model</h3>
+  <p>Switch tabs while speaking. A voice detector estimates whether a sound is speech. TinyASR groups frequencies into 80 bands, then its encoder combines sounds over time. The two charts show the same four seconds. Choose <b>Encoder activity</b> to inspect groups of neural outputs.</p>
+  <p>Move over the heat map for values. Drag the surface to rotate it. Pause the charts while transcription continues. The 3D view shows the peak of each 80 ms interval.</p>
+  <p>In the decoder, ▁ marks the start of a word. Hover over a piece for its time and probability. These first guesses can differ from the final words.</p>
+  <h3>3 &nbsp; Keep the text you need</h3>
+  <p>Stop to finish the current sentence. Each new recording adds a paragraph. Sample text stays separate. Use <b>Copy</b> or <b>Save TXT</b> before closing. The app keeps no recording or transcript history.</p>
+  <div class="meta" id="version">TinyASR · Local speech recognition</div>
+</dialog>
+<dialog id="confirm"><h2>Clear this session?</h2><p>This removes the transcript and chart history from this window.</p>
+  <div class="dialogActions"><button class="border" id="keep">Cancel</button><button class="primary" id="remove">Clear session</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

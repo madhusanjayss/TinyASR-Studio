@@ -1,0 +1,87 @@
+TinyASR Studio
+==============
+
+TinyASR Studio 1.1 runs locally using the installed Microsoft Edge WebView2
+runtime. Choose the language you expect to hear. The models, scripts, English
+sample and processing preview are local files. Capture starts only on request.
+
+Microphone transcribes your own voice. Click Start microphone and allow access.
+System audio transcribes speech on the default Windows playback device. Click
+Start captions and play a video, podcast or other spoken audio. The microphone
+stays off in this mode. Windows may exclude protected or exclusive streams.
+Use Stop to finish a sentence or change the source. You can switch to Inside
+TinyASR at any point.
+Another recording adds a paragraph. A sample runs in a separate transcript.
+Use Copy or Save TXT before closing the window. To try the app without a
+microphone, click Play sample. The sample always uses the English model.
+
+Floating captions
+-----------------
+
+Turn on Floating captions in either mode to put the current sentence in the
+upper-right corner of the main screen. The transparent text stays above other
+windows, lets clicks through and works when Studio is minimized. Live words
+can change as the model hears more. Long sentences scroll to the latest words.
+The overlay may be visible when sharing your desktop. Turn the switch off to
+hide the words immediately without ending transcription.
+
+The settings button beside the switch lets you choose the typeface, text
+size, animation and how long captions stay visible after the last update.
+To see a short example without starting capture, choose Preview on desktop.
+Studio remembers these preferences. It keeps the transcript only in memory
+until you save it or copy it.
+
+Reading the charts
+------------------
+
+Both charts cover the last four seconds of available data. The preview comes
+from processing the bundled spoken example. A new session replaces it with
+measurements from your session. The idle welcome illustration is decorative.
+
+Sound frequencies shows TinyASR's actual 80 log-mel filterbank values per
+10 ms step. Encoder activity shows the live streaming encoder's output before
+the first-pass decoder. The app divides each output vector into 64 neighboring
+groups of channels and displays the root mean square of each group. Brighter
+colors and higher peaks represent stronger signals. For legibility, the 3D
+surface shows the maximum in each 80 ms interval. Drag or use arrow keys to
+rotate it. The pause button freezes the charts while speech processing continues.
+
+Speech probability estimates whether the audio contains a human voice.
+The decoder displays recent first-pass token pieces. Hover
+to read the first-pass probability for a piece. Context checks are full-context
+passes that can revise earlier words. The next sentence may change punctuation.
+Recognition errors are possible. Check important text before using it.
+
+Local files
+-----------
+
+The app is in %LOCALAPPDATA%\Programs\TinyASR Studio.
+WebView settings are in %LOCALAPPDATA%\TinyASR Studio\WebView.
+No background service or sign-in is needed. To remove the app, close its
+windows and delete those two TinyASR Studio folders and its shortcuts.
+Your exported text files remain wherever you saved them.
+
+Components
+----------
+
+TinyASR and its models, Apache License 2.0
+https://github.com/dkaraush/tinyasr/tree/82df8aaa266baacd80f54f80459028dd24e55b31
+https://huggingface.co/TelegramMessenger/TinyASR
+See TinyASR-LICENSE.txt. The local WebAssembly build adds read-only trace
+callbacks for the charts, speech detector, token pieces and context checks.
+It retains streaming output under load, spacing out full-context checks.
+Studio-trace.patch records changes from the upstream Rust source.
+Installed model packs are en-ru-uk, hi-mr-ur and ta-te-kn-ml.
+
+Silero VAD, MIT License
+https://github.com/snakers4/silero-vad
+See Silero-LICENSE.txt.
+
+NAudio Core and WASAPI 2.2.1, MIT License
+https://github.com/naudio/NAudio
+See NAudio-LICENSE.txt.
+
+Microsoft WebView2 SDK 1.0.4402.50
+See WebView2-LICENSE.txt and WebView2-NOTICE.txt.
+The English example was synthesized on this PC with Windows speech.
+
