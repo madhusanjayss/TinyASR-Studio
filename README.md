@@ -1,15 +1,43 @@
 # TinyASR Studio
 
-A Windows desktop app for offline speech recognition, floating captions, and live visualizations of the [TinyASR](https://github.com/dkaraush/tinyasr) speech engine.
+Offline speech-to-text for Windows with floating desktop captions and live 2D and 3D views of speech recognition.
 
-## Run on Windows
+[**Download for Windows x64**](https://github.com/madhusanjayss/TinyASR-Studio/releases/latest/download/TinyASR-Studio-Windows-x64.zip) · [Releases](https://github.com/madhusanjayss/TinyASR-Studio/releases)
 
-Download the Windows x64 ZIP from [Releases](../../releases), extract the entire folder, and open `TinyASR Studio.exe`. The app uses Microsoft Edge WebView2 Runtime and .NET Framework 4.8.
+![Two blue captions float into view, one sentence at a time](docs/floating-captions.gif)
 
-- **Microphone** transcribes your voice after you grant access.
-- **System audio** captions speech from the default Windows playback device.
-- **Floating captions** places animated blue text in the upper-right corner. The settings button controls the font, size, animation, and display time.
-- **Inside TinyASR** displays the waveform, 2D spectrogram, interactive 3D surface, encoder activity, and predicted word pieces.
+*Illustration of the Float animation using captions rendered by TinyASR Studio.*
+
+## Quick start
+
+1. Extract the full ZIP and open **TinyASR Studio.exe**. The app uses Microsoft Edge WebView2 Runtime and .NET Framework 4.8.
+2. Select the spoken language and choose **Microphone** or **System audio**.
+3. Click **Start microphone** or **Start captions**. Use **Play sample** to try the built-in English example.
+4. Turn on **Floating captions** to see the current sentence in the upper-right corner of your screen.
+
+**Microphone** captures your voice after you grant access. **System audio** captions speech playing through the default Windows output device. Recognition runs locally, and **Copy** or **Save TXT** exports the transcript. Protected or exclusive playback may be unavailable to system audio capture.
+
+## Floating caption settings
+
+The transparent, click-through overlay works while Studio is minimized. Open the gear beside **Floating captions** to choose a font, size, and display duration. Select **Preview on desktop** to try a style before starting capture.
+
+| Animation | What it does |
+| --- | --- |
+| **Float** | Lifts the caption into place |
+| **Pop** | Scales the text up with a small bounce |
+| **Slide** | Brings the caption in from the right |
+| **Fade** | Brings the text into view gradually |
+| **None** | Shows the caption immediately |
+
+![Caption settings with typeface, size, motion, and display duration controls](docs/caption-settings.png)
+
+## Inside TinyASR
+
+Switch to **Inside TinyASR** during capture or sample playback. The 2D heat map and draggable 3D surface can display sound frequencies or encoder activity. Freeze the charts to inspect a moment while transcription continues. The decoder panel shows first-pass word pieces as the model refines the transcript.
+
+![Live speech waveform, 2D mel spectrogram, 3D sound energy surface, and decoder output](docs/live-processing.png)
+
+**Bundled languages** include English, Hindi, Kannada, Malayalam, Marathi, Russian, Tamil, Telugu, Ukrainian, and Urdu.
 
 ## Build the desktop app
 
